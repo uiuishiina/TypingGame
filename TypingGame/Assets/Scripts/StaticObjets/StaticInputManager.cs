@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Windows;
 
 namespace Assets.Scripts.Utility.StaticObjects
 {
@@ -109,6 +110,11 @@ namespace Assets.Scripts.Utility.StaticObjects
         private bool HasInput()
         {
             return Input_ != null;
+        }
+
+        public Keyboard GetKeyboard()
+        {
+            return Keyboard.current;
         }
     }
 }

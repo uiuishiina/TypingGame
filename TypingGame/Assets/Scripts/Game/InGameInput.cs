@@ -47,6 +47,12 @@ namespace KTC.Game.InGame
 
         /* ========== ä÷êî ========== */
 
+        private void Awake()
+        {
+            _onTextFuncArray = new List<Action<char>>();
+            _onPouseFuncArray = new List<Action<InputAction.CallbackContext>>();
+        }
+
         private void Start()
         {
             _staticInput = StaticInputManager.Instance_;
@@ -73,8 +79,6 @@ namespace KTC.Game.InGame
 
             _keyboard.onTextInput += OnTextInput;
 
-            _onTextFuncArray = new List<Action<char>>();
-            _onPouseFuncArray = new List<Action<InputAction.CallbackContext>>();
         }
 
         private void OnDestroy()

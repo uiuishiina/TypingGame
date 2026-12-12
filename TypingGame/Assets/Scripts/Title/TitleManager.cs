@@ -1,6 +1,5 @@
+using Assets.Scripts.Utility.StaticObjects;
 using DG.Tweening;
-using DG.Tweening.Core;
-using DG.Tweening.Plugins.Options;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +9,8 @@ namespace KTC.Title
     {
 
         /* == 外部参照変数 == */
+
+        StaticSceneManager _staticSceneManager = null;
 
         [Header("StartPanel参照")]
 
@@ -38,6 +39,8 @@ namespace KTC.Title
         {
             InitPanelSetting();
             InitButtonSetting();
+
+            _staticSceneManager = StaticSceneManager.Instance_;
         }
 
         /// <summary>
@@ -47,8 +50,10 @@ namespace KTC.Title
         {
             //  Start
             _startButton.onClick.AddListener(() => {
-                _startModel.CloseAnimation();        
-                Debug.Log("GameStart"); 
+                _startModel.CloseAnimation(() => 
+                {
+                    _staticSceneManager.LoadScene("FeatureScene");
+                });
             });
             
             _settingButton.onClick.AddListener(() => {

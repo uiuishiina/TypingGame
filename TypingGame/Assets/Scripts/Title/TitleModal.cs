@@ -1,6 +1,7 @@
 using DG.Tweening;
 using DG.Tweening.Core;
 using DG.Tweening.Plugins.Options;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -67,21 +68,31 @@ namespace KTC.Title
         /// <summary>
         /// 拡大アニメーション実行関数
         /// </summary>
-        public void OpenAnimation()
+        public void OpenAnimation(Action callback = null)
         {
             ExpansionBorderRect(_borderImage.rectTransform, 1, () =>
             {
                 SetActiveChildren(childrenList, true);
+                if(callback != null)
+                {
+                    callback();
+                }
             });
         }
 
         /// <summary>
         /// 縮小アニメーション実行関数
         /// </summary>
-        public void CloseAnimation()
+        public void CloseAnimation(Action callback = null)
         {
             SetActiveChildren(childrenList, false);
-            ExpansionBorderRect(_borderImage.rectTransform, 0);
+            ExpansionBorderRect(_borderImage.rectTransform, 0, () => 
+            {
+                if (callback != null)
+                {
+                    callback();
+                }
+            });
         }
 
         /// <summary>

@@ -84,6 +84,12 @@ namespace KTC.Game.InGame
                 _keyboard.onTextInput -= OnTextInput;
             }
             _onTextFuncArray = null;
+            _onPouseFuncArray = null;
+        }
+
+        public StaticInputManager GetStaticInputManager()
+        {
+            return _staticInput;
         }
 
         /// <summary>
@@ -148,7 +154,6 @@ namespace KTC.Game.InGame
         {
             _onPouseFuncArray.Remove(func);
         }
-
 
     }
 

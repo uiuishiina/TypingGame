@@ -704,6 +704,7 @@ GameObject:
   - component: {fileID: 1238489413}
   - component: {fileID: 1238489412}
   - component: {fileID: 1238489414}
+  - component: {fileID: 1238489415}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -723,6 +724,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c472d74912c4d2444a3fc08026af4142, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTC.Game.InGame.GameManager
+  container_: {fileID: 11400000, guid: 00c54ea983d7bd74b940cf8ab99a3ea6, type: 2}
 --- !u!4 &1238489413
 Transform:
   m_ObjectHideFlags: 0
@@ -750,6 +752,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854ff7818827a2d4ab7440a5bf75af0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KTC.Game.InGame.InGameInput
+--- !u!114 &1238489415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238489411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1091cc5b344745c41b14f411c16d555d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KTC.Game.InGame.SpellChecker
 --- !u!1 &1429309143
 GameObject:
   m_ObjectHideFlags: 0

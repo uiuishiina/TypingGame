@@ -103,7 +103,6 @@ namespace KTC.Game.InGame
         /// <details>` Enter `‚È‚Ç‚Í•¶š‚Æ‚µ‚Ä”F¯‚³‚ê‚È‚¢‚ªŒÄ‚Î‚ê‚Í‚·‚é</details>
         private void OnTextInput(char character)
         {
-            Debug.Log($"“ü—Í‚³‚ê‚½•¶š: {character}");
             foreach (var func in _onTextFuncArray)
             {
                 func(character);
@@ -128,6 +127,10 @@ namespace KTC.Game.InGame
         /// <param name="func">’Ç‰Á‚·‚éŠÖ”</param>
         public void AddOnTextFunc(Action<char> func)
         {
+            if (_onTextFuncArray == null)
+            {
+                return;
+            }
             _onTextFuncArray.Add(func);
         }
 
@@ -137,6 +140,10 @@ namespace KTC.Game.InGame
         /// <param name="func">íœ‚·‚éŠÖ”</param>
         public void RemoveOnTextFunc(Action<char> func)
         {
+            if(_onTextFuncArray == null)
+            {
+                return;
+            }
             _onTextFuncArray.Remove(func);
         }
 
@@ -147,6 +154,10 @@ namespace KTC.Game.InGame
         /// <param name="func">’Ç‰Á‚·‚éŠÖ”</param>
         public void AddOnPouseFunc(Action<InputAction.CallbackContext> func)
         {
+            if (_onPouseFuncArray == null)
+            {
+                return;
+            }
             _onPouseFuncArray.Add(func);
         }
 
@@ -156,6 +167,10 @@ namespace KTC.Game.InGame
         /// <param name="func">íœ‚·‚éŠÖ”</param>
         public void RemoveOnPouseFunc(Action<InputAction.CallbackContext> func)
         {
+            if (_onPouseFuncArray == null)
+            {
+                return;
+            }
             _onPouseFuncArray.Remove(func);
         }
 

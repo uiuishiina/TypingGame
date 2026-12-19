@@ -1,10 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using KTC.Game.Resources;
 
 namespace KTC.Game.InGame
 {
 
-    [RequireComponent(typeof(InGameInput))]
+    [RequireComponent(typeof(InGameInput),typeof(SpellChecker))]
     public class GameManager : MonoBehaviour
     {
 
@@ -25,27 +26,59 @@ namespace KTC.Game.InGame
         /// </summary>
         GameUiManager _uiManager = null;
 
+        /// <summary>
+        /// SpellChecker
+        /// </summary>
+        SpellChecker _spellChecker = null;
+
+        public SpellDataContainer container_;
+
         /* ========== ä÷êî ========== */
 
         private void Start()
         {
             _inGameInput = GetComponent<InGameInput>();
             _uiManager = FindFirstObjectByType<GameUiManager>();
+            _spellChecker = GetComponent<SpellChecker>();
 
-            if(_uiManager == null)
+            if (_uiManager == null)
             {
                 Debug.LogError("GameManager Start() Error : _uiManager Not Found");
                 return;
             }
 
-
             _uiManager.InitializeUI(_inGameInput);
+            _spellChecker.InitializeChecker(_inGameInput);
             _inGameInput.AddOnPouseFunc(OnPouse);
+
+            _spellChecker.SetCheckData(container_.SpellDataArray[0]);
+            _spellChecker.AddSuccessCheck(test);
+            _spellChecker.AddFailedCheck(testf);
+            _spellChecker.AddCompleteCheck(testc);
+
+        }
+
+        void test(uint a)
+        {
+            Debug.Log("S");
+        }
+        void testf()
+        {
+            Debug.Log("F");
+        }
+
+        void testc()
+        {
+            Debug.Log("Complete");
         }
 
         private void OnDestroy()
         {
             _inGameInput.RemoveOnPouseFunc(OnPouse);
+            _spellChecker.RemoveSuccessCheck(test);
+            _spellChecker.RemoveFailedCheck(testf);
+            _spellChecker.RemoveCompleteCheck(testc);
+
             _inGameInput = null;
         }
 

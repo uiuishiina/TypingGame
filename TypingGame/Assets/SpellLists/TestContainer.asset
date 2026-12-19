@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::KTC.Game.Resources.SpellDataContainer
   _spellDataArray:
   - {fileID: 11400000, guid: a69fec1cd8f59ac42be49a7180e12181, type: 2}
+  - {fileID: 11400000, guid: 26737255f6de6e545b867cf6bf718d91, type: 2}

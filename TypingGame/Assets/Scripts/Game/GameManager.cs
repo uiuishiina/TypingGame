@@ -52,6 +52,8 @@ namespace KTC.Game.InGame
             _inGameInput.AddOnPouseFunc(OnPouse);
 
             _spellChecker.SetCheckData(container_.SpellDataArray[0]);
+            _uiManager.SetSpellText(container_.SpellDataArray[0].SpellName);
+
             _spellChecker.AddSuccessCheck(test);
             _spellChecker.AddFailedCheck(testf);
             _spellChecker.AddCompleteCheck(testc);
@@ -61,6 +63,7 @@ namespace KTC.Game.InGame
         void test(uint a)
         {
             Debug.Log("S");
+            _uiManager.OnSuccess(a);
         }
         void testf()
         {
@@ -70,6 +73,9 @@ namespace KTC.Game.InGame
         void testc()
         {
             Debug.Log("Complete");
+
+            _spellChecker.SetCheckData(container_.SpellDataArray[0]);
+            _uiManager.SetSpellText(container_.SpellDataArray[0].SpellName);
         }
 
         private void OnDestroy()
